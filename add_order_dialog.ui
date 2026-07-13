@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>AddOrderDialog</class>
+ <widget class="QDialog" name="AddOrderDialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>650</width>
+    <height>500</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Tạo Đơn Đặt Mới</string>
+  </property>
+  <property name="styleSheet">
+   <string>
+    QDialog { background-color: #EAE0CF; }
+    QGroupBox { font-weight: bold; border: 1px solid #7288AE; border-radius: 5px; margin-top: 10px; padding-top: 15px; }
+    QGroupBox::title { subcontrol-origin: margin; left: 10px; padding: 0 3px 0 3px; color: #111844; }
+    QLineEdit { border: 1px solid #7288AE; padding: 6px; border-radius: 4px; background-color: white; }
+    QPushButton { background-color: #4B5694; color: white; border-radius: 5px; padding: 8px 20px; font-weight: bold; }
+    QPushButton:hover { background-color: #111844; }
+    QPushButton#btn_cancel { background-color: #7288AE; }
+    QPushButton#btn_cancel:hover { background-color: #4B5694; }
+   </string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout_info">
+     <item>
+      <widget class="QLabel" name="label">
+       <property name="text">
+        <string>Tên khách hàng:</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLineEdit" name="txt_customer_name"/>
+     </item>
+     <item>
+      <widget class="QLabel" name="label_2">
+       <property name="text">
+        <string>SĐT:</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLineEdit" name="txt_customer_phone"/>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="groupBox_drinks">
+     <property name="title">
+      <string>Đồ uống</string>
+     </property>
+     <layout class="QGridLayout" name="gridLayout_drinks">
+      <item row="0" column="0">
+       <widget class="QCheckBox" name="chk_drink_1">
+        <property name="text">
+         <string>Cà phê đen</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QCheckBox" name="chk_drink_2">
+        <property name="text">
+         <string>Cà phê sữa</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="2">
+       <widget class="QCheckBox" name="chk_drink_3">
+        <property name="text">
+         <string>Trà đào</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="3">
+       <widget class="QCheckBox" name="chk_drink_4">
+        <property name="text">
+         <string>Trà vải</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QCheckBox" name="chk_drink_5">
+        <property name="text">
+         <string>Trà sữa truyền thống</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QCheckBox" name="chk_drink_6">
+        <property name="text">
+         <string>Matcha Latte</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="2">
+       <widget class="QCheckBox" name="chk_drink_7">
+        <property name="text">
+         <string>Sinh tố bơ</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="3">
+       <widget class="QCheckBox" name="chk_drink_8">
+        <property name="text">
+         <string>Nước ép cam</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="0">
+       <widget class="QCheckBox" name="chk_drink_9">
+        <property name="text">
+         <string>Trà Olong</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="QCheckBox" name="chk_drink_10">
+        <property name="text">
+         <string>Cacao nóng</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="2">
+       <widget class="QCheckBox" name="chk_drink_11">
+        <property name="text">
+         <string>Nước suối</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="groupBox_rooms">
+     <property name="title">
+      <string>Phòng</string>
+     </property>
+     <layout class="QGridLayout" name="gridLayout_rooms">
+      <item row="0" column="0">
+       <widget class="QRadioButton" name="rb_room_1">
+        <property name="text">
+         <string>Phòng Pub 01</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QRadioButton" name="rb_room_2">
+        <property name="text">
+         <string>Phòng Pub 02</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="2">
+       <widget class="QRadioButton" name="rb_room_3">
+        <property name="text">
+         <string>Phòng Pub 03</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="3">
+       <widget class="QRadioButton" name="rb_room_4">
+        <property name="text">
+         <string>Phòng Pri 01</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QRadioButton" name="rb_room_5">
+        <property name="text">
+         <string>Phòng Pri 02</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QRadioButton" name="rb_room_6">
+        <property name="text">
+         <string>Phòng Pri 03</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="2">
+       <widget class="QRadioButton" name="rb_room_7">
+        <property name="text">
+         <string>Phòng Pri 04</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="3">
+       <widget class="QRadioButton" name="rb_room_8">
+        <property name="text">
+         <string>Phòng Họp 01</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="0">
+       <widget class="QRadioButton" name="rb_room_9">
+        <property name="text">
+         <string>Phòng Họp 02</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="QRadioButton" name="rb_room_10">
+        <property name="text">
+         <string>Phòng Họp 03</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <spacer name="verticalSpacer">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>20</width>
+       <height>40</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout_bottom">
+     <item>
+      <spacer name="horizontalSpacer">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_cancel">
+       <property name="text">
+        <string>Hủy</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_save">
+       <property name="text">
+        <string>Lưu đơn</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

@@ -1,0 +1,794 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1150</width>
+    <height>750</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Study Box Management System</string>
+  </property>
+  <property name="styleSheet">
+   <string>
+    * { font-family: &quot;Montserrat&quot;, &quot;Segoe UI&quot;, sans-serif; color: black; }
+    QMainWindow { background-color: #EAE0CF; }
+    
+    /* SIDEBAR */
+    #frame_sidebar { background-color: #111844; border-radius: 10px; margin: 10px; }
+    #frame_sidebar QPushButton { background-color: transparent; color: #EAE0CF; text-align: left; padding: 12px 20px; font-size: 14px; font-weight: bold; border-radius: 5px; border: none; }
+    #frame_sidebar QPushButton:hover { background-color: #7288AE; color: #111844; }
+    #frame_sidebar QLabel { color: #EAE0CF; font-size: 18px; font-weight: bold; padding: 10px; }
+    
+    /* TABLE */
+    QTableWidget { background-color: white; border: 1px solid #7288AE; border-radius: 5px; gridline-color: #EAE0CF; }
+    QHeaderView::section { background-color: #7288AE; color: white; font-weight: bold; padding: 4px; border: 1px solid #4B5694; }
+    
+    /* BUTTONS */
+    QPushButton { background-color: #4B5694; color: white; border-radius: 5px; padding: 8px 15px; font-weight: bold; }
+    QPushButton:hover { background-color: #111844; }
+    
+    /* INPUTS */
+    QLineEdit, QComboBox { border: 1px solid #7288AE; padding: 6px; border-radius: 4px; background-color: white; min-height: 20px;}
+    
+    /* GROUPBOX (Trang Thông tin quán) */
+    QGroupBox { font-weight: bold; border: 1px solid #7288AE; border-radius: 5px; margin-top: 15px; padding-top: 15px; }
+    QGroupBox::title { subcontrol-origin: margin; left: 10px; padding: 0 5px; color: #111844;}
+   </string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="horizontalLayout">
+    <item>
+     <widget class="QFrame" name="frame_sidebar">
+      <property name="minimumSize">
+       <size>
+        <width>220</width>
+        <height>0</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>220</width>
+        <height>16777215</height>
+       </size>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout">
+       <item>
+        <widget class="QLabel" name="lbl_logo">
+         <property name="text">
+          <string>STUDY BOX</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btn_nav_orders">
+         <property name="text">
+          <string>Đơn đặt</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btn_nav_rooms">
+         <property name="text">
+          <string>Phòng</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btn_nav_staff">
+         <property name="text">
+          <string>Nhân viên</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btn_nav_cleaning">
+         <property name="text">
+          <string>Phiếu dọn</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btn_nav_inspection">
+         <property name="text">
+          <string>Phiếu kiểm tra</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btn_nav_facilities">
+         <property name="text">
+          <string>Cơ sở vật chất</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btn_nav_info">
+         <property name="text">
+          <string>Thông tin quán</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="verticalSpacer">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>40</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QStackedWidget" name="stackedWidget">
+      <property name="currentIndex">
+       <number>5</number>
+      </property>
+      <widget class="QWidget" name="page_orders">
+       <layout class="QVBoxLayout" name="verticalLayout_2">
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_top_orders">
+          <property name="spacing">
+           <number>15</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="lbl_search_order">
+            <property name="text">
+             <string>Tìm kiếm:</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="txt_search_order">
+            <property name="minimumSize">
+             <size>
+              <width>250</width>
+              <height>34</height>
+             </size>
+            </property>
+            <property name="placeholderText">
+             <string>Nhập mã đơn / tên khách...</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lbl_filter_order">
+            <property name="text">
+             <string>Trạng thái:</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="cb_filter_order">
+            <item>
+             <property name="text">
+              <string>Tất cả</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Chưa thanh toán</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Đã thanh toán</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_find_order">
+            <property name="text">
+             <string>Tìm kiếm</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer_1">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_add_order">
+            <property name="text">
+             <string>+ Thêm đơn</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="table_orders">
+          <column>
+           <property name="text">
+            <string>Mã đơn</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Mã NV</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Mã KH</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Họ tên</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>SĐT</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Thời gian vào</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Thời gian ra</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Tổng chi phí</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Trạng thái</string>
+           </property>
+          </column>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="page_rooms">
+       <layout class="QVBoxLayout" name="verticalLayout_3">
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_top_rooms">
+          <property name="spacing">
+           <number>15</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="lbl_filter_room">
+            <property name="text">
+             <string>Lọc loại phòng:</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="cb_filter_room">
+            <item>
+             <property name="text">
+              <string>Tất cả phòng</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Public</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Private</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Meeting</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer_2">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="table_rooms">
+          <column>
+           <property name="text">
+            <string>Mã phòng</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Loại phòng</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Trạng thái</string>
+           </property>
+          </column>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="page_staff">
+       <layout class="QVBoxLayout" name="verticalLayout_4">
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_top_staff">
+          <property name="spacing">
+           <number>15</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="lbl_filter_staff">
+            <property name="text">
+             <string>Trạng thái làm việc:</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="cb_filter_staff">
+            <item>
+             <property name="text">
+              <string>Tất cả</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Đang làm việc</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Đang nghỉ phép</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer_3">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="table_staff">
+          <column>
+           <property name="text">
+            <string>Mã NV</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Tên</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Chức vụ</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Ca làm việc</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Trạng thái LV</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Mã QL</string>
+           </property>
+          </column>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="page_cleaning">
+       <layout class="QVBoxLayout" name="verticalLayout_5">
+        <item>
+         <widget class="QTableWidget" name="table_cleaning">
+          <column>
+           <property name="text">
+            <string>Mã phiếu dọn</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Thời gian dọn</string>
+           </property>
+          </column>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="page_inspection">
+       <layout class="QVBoxLayout" name="verticalLayout_6">
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_top_inspection">
+          <property name="spacing">
+           <number>15</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="lbl_filter_inspection">
+            <property name="text">
+             <string>Kết quả kiểm tra:</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="cb_filter_inspection">
+            <item>
+             <property name="text">
+              <string>Tất cả</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Đạt</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Hỏng</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer_4">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="table_inspection">
+          <column>
+           <property name="text">
+            <string>Mã phiếu kiểm tra</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Thời gian kiểm tra</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Kết quả</string>
+           </property>
+          </column>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="page_facilities">
+       <layout class="QVBoxLayout" name="verticalLayout_7">
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_top_facilities">
+          <property name="spacing">
+           <number>15</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="lbl_filter_facilities">
+            <property name="text">
+             <string>Trạng thái CSVC:</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="cb_filter_facilities">
+            <item>
+             <property name="text">
+              <string>Tất cả</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Tốt</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Hỏng</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer_5">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="table_facilities">
+          <column>
+           <property name="text">
+            <string>Mã CSVC</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Tên</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Số lượng</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Trạng thái</string>
+           </property>
+          </column>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="page_info">
+       <layout class="QVBoxLayout" name="verticalLayout_8">
+        <item>
+         <widget class="QGroupBox" name="groupBox_info">
+          <property name="title">
+           <string>Thông Tin Chi Tiết</string>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayout_info">
+           <item>
+            <widget class="QLabel" name="lbl_title_hd">
+             <property name="text">
+              <string>&lt;b&gt;[HỢP ĐỒNG]&lt;/b&gt;</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QGridLayout" name="gridLayout_hd">
+             <item row="0" column="0">
+              <widget class="QLabel" name="data_hd_ma">
+               <property name="text">
+                <string>Mã hợp đồng: ...</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <widget class="QLabel" name="data_hd_ngayky">
+               <property name="text">
+                <string>Ngày ký: ...</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="2">
+              <widget class="QLabel" name="data_hd_ngayhethan">
+               <property name="text">
+                <string>Ngày hết hạn: ...</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="0">
+              <widget class="QLabel" name="data_hd_tien">
+               <property name="text">
+                <string>Số tiền thuê: ...</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="1">
+              <widget class="QLabel" name="data_hd_trangthai">
+               <property name="text">
+                <string>Trạng thái: ...</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="2">
+              <widget class="QLabel" name="data_hd_macq">
+               <property name="text">
+                <string>Mã CQ: ...</string>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="0">
+              <widget class="QLabel" name="data_hd_mamb">
+               <property name="text">
+                <string>Mã MB: ...</string>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="1">
+              <widget class="QLabel" name="data_hd_ten">
+               <property name="text">
+                <string>Tên: ...</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <widget class="Line" name="line_1">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="lbl_title_chumb">
+             <property name="text">
+              <string>&lt;b&gt;[CHỦ MẶT BẰNG]&lt;/b&gt;</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QGridLayout" name="gridLayout_mb">
+             <item row="0" column="0">
+              <widget class="QLabel" name="data_mb_ten">
+               <property name="text">
+                <string>Họ tên: ...</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <widget class="QLabel" name="data_mb_sdt">
+               <property name="text">
+                <string>SĐT: ...</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="0">
+              <widget class="QLabel" name="data_mb_diachi">
+               <property name="text">
+                <string>Địa chỉ: ...</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="1">
+              <widget class="QLabel" name="data_mb_thongtinthue">
+               <property name="text">
+                <string>Thông tin thuê: ...</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <widget class="Line" name="line_2">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="lbl_title_chuquan">
+             <property name="text">
+              <string>&lt;b&gt;[CHỦ QUÁN]&lt;/b&gt;</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayout_chuquan">
+             <item>
+              <widget class="QLabel" name="data_cq_ma">
+               <property name="text">
+                <string>Mã CQ: ...</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="data_cq_ten">
+               <property name="text">
+                <string>Tên chủ quán: ...</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="horizontalSpacer_6">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>40</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="table_info">
+          <column>
+           <property name="text">
+            <string>Mã QL</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Tên</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>SĐT</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Mã CQ</string>
+           </property>
+          </column>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

@@ -16,6 +16,9 @@ class StudyBoxApp(QMainWindow):
 
         self.db_connection = None
         self.connect_to_sql_server()
+
+        if hasattr(self, "stackedWidget"):
+            self.stackedWidget.setCurrentIndex(0)
         
         # 2. Xử lý logic chuyển trang cho Sidebar
         self.btn_nav_orders.clicked.connect(lambda: self.stackedWidget.setCurrentIndex(0))

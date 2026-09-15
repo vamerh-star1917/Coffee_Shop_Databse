@@ -217,6 +217,13 @@
             </property>
            </widget>
           </item>
+          <item>
+           <widget class="QPushButton" name="btn_delete_order">
+            <property name="text">
+             <string>Xóa đơn</string>
+            </property>
+           </widget>
+          </item>
          </layout>
         </item>
         <item>

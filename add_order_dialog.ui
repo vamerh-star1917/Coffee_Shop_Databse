@@ -142,6 +142,20 @@
       <string>Phòng</string>
      </property>
      <layout class="QGridLayout" name="gridLayout_rooms">
+      <item row="0" column="2">
+       <widget class="QRadioButton" name="rb_room_3">
+        <property name="text">
+         <string>Phòng Pri 02</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="3">
+       <widget class="QRadioButton" name="rb_room_4">
+        <property name="text">
+         <string>Phòng Pri 03</string>
+        </property>
+       </widget>
+      </item>
       <item row="0" column="0">
        <widget class="QRadioButton" name="rb_room_1">
         <property name="text">
@@ -152,20 +166,6 @@
       <item row="0" column="1">
        <widget class="QRadioButton" name="rb_room_2">
         <property name="text">
-         <string>Phòng Pub 02</string>
-        </property>
-       </widget>
-      </item>
-      <item row="0" column="2">
-       <widget class="QRadioButton" name="rb_room_3">
-        <property name="text">
-         <string>Phòng Pub 03</string>
-        </property>
-       </widget>
-      </item>
-      <item row="0" column="3">
-       <widget class="QRadioButton" name="rb_room_4">
-        <property name="text">
          <string>Phòng Pri 01</string>
         </property>
        </widget>
@@ -173,42 +173,49 @@
       <item row="1" column="0">
        <widget class="QRadioButton" name="rb_room_5">
         <property name="text">
-         <string>Phòng Pri 02</string>
+         <string>Phòng Pri 04</string>
         </property>
        </widget>
       </item>
       <item row="1" column="1">
        <widget class="QRadioButton" name="rb_room_6">
         <property name="text">
-         <string>Phòng Pri 03</string>
-        </property>
-       </widget>
-      </item>
-      <item row="1" column="2">
-       <widget class="QRadioButton" name="rb_room_7">
-        <property name="text">
-         <string>Phòng Pri 04</string>
-        </property>
-       </widget>
-      </item>
-      <item row="1" column="3">
-       <widget class="QRadioButton" name="rb_room_8">
-        <property name="text">
-         <string>Phòng Họp 01</string>
-        </property>
-       </widget>
-      </item>
-      <item row="2" column="0">
-       <widget class="QRadioButton" name="rb_room_9">
-        <property name="text">
-         <string>Phòng Họp 02</string>
+         <string>Phòng Pri 05</string>
         </property>
        </widget>
       </item>
       <item row="2" column="1">
        <widget class="QRadioButton" name="rb_room_10">
         <property name="text">
+         <string>Phòng Họp 04</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="0">
+       <widget class="QRadioButton" name="rb_room_9">
+        <property name="text">
          <string>Phòng Họp 03</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="2">
+       <widget class="QRadioButton" name="rb_room_7">
+        <property name="text">
+         <string>Phòng Họp 01</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="3">
+       <widget class="QRadioButton" name="rb_room_8">
+        <property name="text">
+         <string>Phòng Họp 02</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="2">
+       <widget class="QRadioButton" name="rb_room_11">
+        <property name="text">
+         <string>Phòng Họp 05</string>
         </property>
        </widget>
       </item>

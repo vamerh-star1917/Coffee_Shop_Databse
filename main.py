@@ -1,11 +1,60 @@
 import os
 import sys
 import pyodbc
+from abc import ABC, abstractmethod
 from PyQt6.QtWidgets import QApplication, QMainWindow, QDialog, QHeaderView, QMessageBox
 from PyQt6.uic import loadUi
 
 from Load_data import load_all_data
 from orders_tab import connect_order_tab
+
+class ConnectBase(ABC):
+    @abstractmethod
+    def connect(self):
+        raise NotImplementedError
+
+    @abstractmethod
+    def disconnect(self):
+        raise NotImplementedError
+
+    @abstractmethod
+    def execute_query(self, query, params=None):
+        raise NotImplementedError
+
+class connect(ConnectBase):
+    def __init__(self, server, database, username, password):
+        self.server = server
+        self.database = database
+        self.username = username
+        self.password = password
+        self.connection = None
+
+    def connect(self):
+        conn_str = (
+            f"DRIVER={{ODBC Driver 17 for SQL Server}};"
+            f"SERVER={self.server};"
+            f"DATABASE={self.database};"
+            f"UID={self.username};"
+            f"PWD={self.password};"
+        )
+        self.connection = pyodbc.connect(conn_str)
+        self.connection.autocommit = False
+        return self.connection
+
+    def disconnect(self):
+        if self.connection:
+            self.connection.close()
+            self.connection = None
+
+    def execute_query(self, query, params=None):
+        if self.connection is None:
+            raise RuntimeError("Database connection is not open.")
+        cursor = self.connection.cursor()
+        if params:
+            cursor.execute(query, params)
+        else:
+            cursor.execute(query)
+        return cursor
 
 class StudyBoxApp(QMainWindow):
     def __init__(self):
@@ -105,24 +154,18 @@ class StudyBoxApp(QMainWindow):
     # Kết nối đến SQL Server
     def connect_to_sql_server(self):
         try:
-            server = "TRONG-VAMERH"
-            database = "COFFEE"
-            username = "User1"
-            password = "1234567"
-
-            conn_str = (
-                f"DRIVER={{ODBC Driver 17 for SQL Server}};"
-                f"SERVER={server};"
-                f"DATABASE={database};"
-                f"UID={username};"
-                f"PWD={password};"
+            self.db_connector = connect(
+                server="TRONG-VAMERH",
+                database="COFFEE",
+                username="User1",
+                password="1234567"
             )
-            self.db_connection = pyodbc.connect(conn_str)
-            self.db_connection.autocommit = True
+            self.db_connection = self.db_connector.connect()
             print("Connected to SQL Server")
         except Exception as e:
             QMessageBox.critical(self, "Database Error", f"Cannot connect to SQL Server:\n{e}")
             self.db_connection = None
+            self.db_connector = None
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
